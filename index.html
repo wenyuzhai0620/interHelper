@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>面试练习助手</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar" aria-label="应用标题">
+        <div>
+          <p class="eyebrow">Practice mode</p>
+          <h1>面试练习助手</h1>
+        </div>
+        <div class="status-pill" id="recordingStatus">未开始</div>
+      </section>
+
+      <section class="notice" aria-label="使用边界">
+        <strong>用于练习、复盘或双方知情的辅助场景。</strong>
+        本工具会把语音转写成文本，推断提问者角色，并生成参考回答与思路提示；请不要把它用于未披露的实时代答。
+      </section>
+
+      <section class="grid">
+        <aside class="panel controls" aria-label="控制区">
+          <label>
+            模型供应商
+            <select id="provider">
+              <option value="openai">OpenAI</option>
+              <option value="doubao">豆包 / 火山方舟</option>
+            </select>
+          </label>
+          <label>
+            <span id="apiKeyLabel">OpenAI API Key</span>
+            <input id="apiKey" type="password" autocomplete="off" placeholder="sk-..." />
+          </label>
+          <label id="apiBaseWrap" hidden>
+            豆包 API Base URL
+            <input id="apiBase" value="https://ark.cn-beijing.volces.com/api/v3" />
+          </label>
+          <div class="row">
+            <label>
+              <span id="modelLabel">模型</span>
+              <input id="model" value="gpt-5-mini" />
+            </label>
+            <label id="doubaoModelWrap" hidden>
+              豆包预设
+              <select id="doubaoModelPreset">
+                <option value="Doubao-Seed-2.0-Code">Seed 2.0 Code</option>
+                <option value="doubao-1-5-pro-32k-250115">1.5 Pro 32K</option>
+                <option value="custom">自定义</option>
+              </select>
+            </label>
+            <label>
+              语言
+              <select id="language">
+                <option value="zh-CN">中文</option>
+                <option value="en-US">English</option>
+              </select>
+            </label>
+          </div>
+          <label>
+            岗位/背景
+            <textarea id="context" rows="4" placeholder="例如：前端工程师，React + TypeScript，3 年经验，准备系统设计和项目经历问题。"></textarea>
+          </label>
+          <label>
+            回答风格
+            <select id="answerStyle">
+              <option value="structured">结构化，STAR/要点优先</option>
+              <option value="concise">简洁，适合口头回答</option>
+              <option value="deep">深入，补充追问点</option>
+            </select>
+          </label>
+          <button id="answerBtn" type="button" class="wide">生成参考回答</button>
+          <button id="codeBtn" type="button" class="wide secondary">生成 Python 代码</button>
+          <p class="hint">
+            可以用语音识别，也可以直接打字输入问题。语音识别由浏览器提供，Chrome/Edge 支持较好。
+          </p>
+        </aside>
+
+        <section class="panel transcript-panel" aria-label="转写区">
+          <div class="section-head">
+            <h2>问题收集</h2>
+            <button id="copyTranscriptBtn" type="button" class="ghost small">复制</button>
+          </div>
+          <div class="input-mode" role="group" aria-label="输入方式">
+            <button id="voiceModeBtn" type="button" class="mode active">语音识别</button>
+            <button id="textModeBtn" type="button" class="mode">打字输入</button>
+          </div>
+          <div id="voiceInputPanel" class="input-panel">
+            <div class="button-row">
+              <button id="startBtn" type="button">开始识别</button>
+              <button id="stopBtn" type="button" class="secondary" disabled>停止</button>
+              <button id="clearBtn" type="button" class="ghost">清空</button>
+            </div>
+            <div id="liveText" class="live-text">等待语音输入...</div>
+          </div>
+          <div id="textInputPanel" class="input-panel" hidden>
+            <label>
+              输入面试问题或回答
+              <textarea id="manualText" rows="4" placeholder="例如：请介绍一下你做过最复杂的项目，以及你负责的部分。"></textarea>
+            </label>
+            <div class="manual-actions">
+              <button id="addQuestionBtn" type="button">加入为面试官问题</button>
+              <button id="addCandidateBtn" type="button" class="secondary">加入为候选人回答</button>
+              <button id="clearBtnText" type="button" class="ghost">清空</button>
+            </div>
+          </div>
+          <div id="transcript" class="transcript" aria-live="polite"></div>
+        </section>
+
+        <section class="panel answer-panel" aria-label="回答区">
+          <div class="section-head">
+            <h2>参考回答</h2>
+            <button id="copyAnswerBtn" type="button" class="ghost small">复制</button>
+          </div>
+          <div id="roleGuess" class="role-guess">还没有识别到问题。</div>
+          <div id="answer" class="answer empty">
+            识别到面试官问题后，可以生成参考回答、澄清问题和追问方向。
+          </div>
+          <textarea id="codeEditor" class="code-editor" readonly hidden spellcheck="false"></textarea>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "doubao": {
+    "apiKey": "xxx",
+    "baseUrl": "https://ark.cn-beijing.volces.com/api/v3",
+    "defaultModel": "doubao-seed-2-0-code-preview-260215",
+    "models": [
+      {
+        "label": "Doubao 2.0 Code",
+        "value": "doubao-seed-2-0-code-preview-260215"
+      },
+      {
+        "label": "1.5 Pro 32K",
+        "value": "doubao-1-5-pro-32k-250115"
+      }
+    ]
+  }
+}
